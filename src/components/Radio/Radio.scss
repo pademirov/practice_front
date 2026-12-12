@@ -1,0 +1,47 @@
+.ui-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  color: var(--color-foreground);
+  font: var(--font-body);
+  cursor: pointer;
+
+  &:has(:disabled) {
+    color: var(--color-disabled);
+    cursor: default;
+  }
+
+  &__control {
+    appearance: none;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border: 1px solid var(--color-input);
+    border-radius: 50%;
+    background: var(--color-background);
+    cursor: inherit;
+
+    &:checked {
+      border: 5px solid var(--color-primary);
+    }
+
+    &:disabled {
+      background: var(--color-muted);
+      opacity: 1;
+    }
+
+    &:checked:disabled {
+      border-color: var(--color-disabled);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+    }
+
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+}

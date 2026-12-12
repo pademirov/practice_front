@@ -1,0 +1,737 @@
+{
+  "post /ideas": {
+    "received_on": {
+      "type": "date",
+      "required": true
+    },
+    "source": {
+      "type": "string",
+      "required": true,
+      "options": [
+        "assortment_plan",
+        "sales_analysis",
+        "marketing_research",
+        "employee_proposal",
+        "competitors"
+      ]
+    },
+    "source_doc_ref": {
+      "type": "string"
+    },
+    "initiator_id": {
+      "type": "integer"
+    },
+    "initiator_department_id": {
+      "type": "integer"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "maxLength": 5000
+    },
+    "target_audience": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "expected_result": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "category": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "put /ideas/{ideaId}": {
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "target_audience": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "expected_result": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "category": {
+      "type": "string"
+    },
+    "manager_id": {
+      "type": "integer"
+    }
+  },
+  "post /ideas/{ideaId}/register": {
+    "manager_id": {
+      "type": "integer",
+      "required": true
+    }
+  },
+  "patch /ideas/{ideaId}/status": {
+    "status": {
+      "type": "string",
+      "required": true,
+      "options": [
+        "draft",
+        "registered",
+        "under_review",
+        "approved",
+        "rejected",
+        "postponed",
+        "in_development",
+        "completed",
+        "cancelled"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "post /ideas/{ideaId}/assessments": {
+    "demand_note": {
+      "type": "string"
+    },
+    "assortment_note": {
+      "type": "string"
+    },
+    "production_note": {
+      "type": "string"
+    },
+    "unit_cost": {
+      "type": "decimal"
+    },
+    "duration_months": {
+      "type": "integer"
+    },
+    "conclusion": {
+      "type": "string"
+    },
+    "author_id": {
+      "type": "integer",
+      "required": true
+    }
+  },
+  "put /assessments/{assessmentId}": {
+    "demand_note": {
+      "type": "string"
+    },
+    "assortment_note": {
+      "type": "string"
+    },
+    "production_note": {
+      "type": "string"
+    },
+    "unit_cost": {
+      "type": "decimal"
+    },
+    "duration_months": {
+      "type": "integer"
+    },
+    "conclusion": {
+      "type": "string"
+    }
+  },
+  "post /assessments/{assessmentId}/approve": {
+    "approved_by_id": {
+      "type": "integer",
+      "required": true
+    },
+    "comment": {
+      "type": "string"
+    }
+  },
+  "post /committee-meetings": {
+    "protocol_no": {
+      "type": "string",
+      "required": true
+    },
+    "meeting_date": {
+      "type": "date",
+      "required": true
+    },
+    "chair_id": {
+      "type": "integer",
+      "required": true
+    },
+    "secretary_id": {
+      "type": "integer",
+      "required": true
+    },
+    "status": {
+      "type": "string",
+      "options": [
+        "planned",
+        "held",
+        "cancelled"
+      ]
+    }
+  },
+  "put /committee-meetings/{meetingId}": {
+    "protocol_no": {
+      "type": "string"
+    },
+    "meeting_date": {
+      "type": "date"
+    },
+    "chair_id": {
+      "type": "integer"
+    },
+    "secretary_id": {
+      "type": "integer"
+    },
+    "status": {
+      "type": "string",
+      "options": [
+        "planned",
+        "held",
+        "cancelled"
+      ]
+    }
+  },
+  "post /committee-meetings/{meetingId}/decisions": {
+    "idea_id": {
+      "type": "integer",
+      "required": true
+    },
+    "decision": {
+      "type": "string",
+      "required": true,
+      "options": [
+        "approve",
+        "reject",
+        "postpone"
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    }
+  },
+  "post /product-projects": {
+    "idea_id": {
+      "type": "integer",
+      "required": true
+    },
+    "decision_id": {
+      "type": "integer",
+      "required": true
+    },
+    "manager_id": {
+      "type": "integer",
+      "required": true
+    },
+    "cost_limit": {
+      "type": "decimal"
+    },
+    "deadline": {
+      "type": "date"
+    }
+  },
+  "put /product-projects/{projectId}": {
+    "manager_id": {
+      "type": "integer"
+    },
+    "cost_limit": {
+      "type": "decimal"
+    },
+    "deadline": {
+      "type": "date"
+    },
+    "status": {
+      "type": "string",
+      "options": [
+        "draft",
+        "requirements_forming",
+        "requirements_approved",
+        "in_development",
+        "testing",
+        "approved_for_release",
+        "handed_over",
+        "cancelled"
+      ]
+    },
+    "item_id": {
+      "type": "integer"
+    }
+  },
+  "post /product-projects/{projectId}/approve-assignment": {
+    "approved_by_id": {
+      "type": "integer",
+      "required": true
+    },
+    "comment": {
+      "type": "string"
+    }
+  },
+  "post /product-projects/{projectId}/approve-release": {
+    "approved_by_id": {
+      "type": "integer",
+      "required": true
+    },
+    "comment": {
+      "type": "string"
+    }
+  },
+  "post /product-projects/{projectId}/handover": {
+    "handed_over_by_id": {
+      "type": "integer",
+      "required": true
+    },
+    "comment": {
+      "type": "string"
+    }
+  },
+  "post /product-projects/{projectId}/requirements": {
+    "req_type": {
+      "type": "string",
+      "required": true,
+      "options": [
+        "characteristic",
+        "cost",
+        "deadline",
+        "packaging",
+        "labeling",
+        "legislative"
+      ]
+    },
+    "req_text": {
+      "type": "string",
+      "required": true
+    },
+    "basis_doc_id": {
+      "type": "integer"
+    }
+  },
+  "put /requirements/{requirementId}": {
+    "req_text": {
+      "type": "string"
+    },
+    "basis_doc_id": {
+      "type": "integer"
+    },
+    "status": {
+      "type": "string",
+      "options": [
+        "draft",
+        "under_review",
+        "approved",
+        "rejected"
+      ]
+    }
+  },
+  "post /requirements/{requirementId}/approvals": {
+    "object_type": {
+      "type": "string",
+      "required": true,
+      "options": [
+        "requirement",
+        "product_project",
+        "recipe",
+        "package_layout",
+        "change_request"
+      ]
+    },
+    "object_id": {
+      "type": "integer",
+      "required": true
+    },
+    "employee_id": {
+      "type": "integer",
+      "required": true
+    },
+    "approval_role": {
+      "type": "string",
+      "required": true
+    },
+    "comment": {
+      "type": "string"
+    }
+  },
+  "post /product-projects/{projectId}/recipes": {
+    "item_id": {
+      "type": "integer"
+    },
+    "developed_by_id": {
+      "type": "integer",
+      "required": true
+    }
+  },
+  "put /recipes/{recipeId}": {
+    "item_id": {
+      "type": "integer"
+    },
+    "status": {
+      "type": "string",
+      "options": [
+        "draft",
+        "under_review",
+        "approved",
+        "active",
+        "archived"
+      ]
+    }
+  },
+  "post /recipes/{recipeId}/components": {
+    "item_id": {
+      "type": "integer",
+      "required": true
+    },
+    "quantity": {
+      "type": "decimal",
+      "required": true
+    },
+    "share_pct": {
+      "type": "decimal",
+      "required": true
+    }
+  },
+  "put /recipes/{recipeId}/components/{componentId}": {
+    "item_id": {
+      "type": "integer",
+      "required": true
+    },
+    "quantity": {
+      "type": "decimal",
+      "required": true
+    },
+    "share_pct": {
+      "type": "decimal",
+      "required": true
+    }
+  },
+  "post /recipes/{recipeId}/approve": {
+    "approved_by_id": {
+      "type": "integer",
+      "required": true
+    },
+    "comment": {
+      "type": "string"
+    }
+  },
+  "post /product-projects/{projectId}/prototypes": {
+    "recipe_id": {
+      "type": "integer",
+      "required": true
+    },
+    "made_on": {
+      "type": "date",
+      "required": true
+    },
+    "made_by_id": {
+      "type": "integer",
+      "required": true
+    },
+    "equipment_id": {
+      "type": "integer"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "put /prototypes/{prototypeId}": {
+    "equipment_id": {
+      "type": "integer"
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "options": [
+        "created",
+        "under_testing",
+        "approved",
+        "needs_revision",
+        "rejected"
+      ]
+    }
+  },
+  "post /prototypes/{prototypeId}/samples": {
+    "sampled_at": {
+      "type": "date-time",
+      "required": true
+    },
+    "sampled_by_id": {
+      "type": "integer",
+      "required": true
+    },
+    "amount": {
+      "type": "decimal"
+    }
+  },
+  "post /prototypes/{prototypeId}/remarks": {
+    "remark_type": {
+      "type": "string",
+      "required": true,
+      "options": [
+        "quality",
+        "packaging",
+        "labeling",
+        "other"
+      ]
+    },
+    "remark_text": {
+      "type": "string",
+      "required": true
+    },
+    "author_id": {
+      "type": "integer",
+      "required": true
+    }
+  },
+  "post /prototypes/{prototypeId}/conclusion": {
+    "conclusion": {
+      "type": "string",
+      "required": true
+    },
+    "issued_on": {
+      "type": "date",
+      "required": true
+    },
+    "approved_by_id": {
+      "type": "integer",
+      "required": true
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "post /product-projects/{projectId}/package-layouts": {
+    "label_text": {
+      "type": "string"
+    },
+    "file_ref": {
+      "type": "string"
+    },
+    "designer_id": {
+      "type": "integer",
+      "required": true
+    }
+  },
+  "put /package-layouts/{layoutId}": {
+    "label_text": {
+      "type": "string"
+    },
+    "file_ref": {
+      "type": "string"
+    },
+    "designer_id": {
+      "type": "integer"
+    },
+    "status": {
+      "type": "string",
+      "options": [
+        "draft",
+        "under_review",
+        "approved",
+        "active",
+        "archived"
+      ]
+    }
+  },
+  "post /package-layouts/{layoutId}/approve": {
+    "approved_by_id": {
+      "type": "integer",
+      "required": true
+    },
+    "comment": {
+      "type": "string"
+    }
+  },
+  "post /samples/{sampleId}/test-reports": {
+    "report_type": {
+      "type": "string",
+      "required": true,
+      "options": [
+        "laboratory",
+        "organoleptic",
+        "analogous"
+      ]
+    },
+    "tested_on": {
+      "type": "date",
+      "required": true
+    },
+    "tester_id": {
+      "type": "integer",
+      "required": true
+    },
+    "checked_by_id": {
+      "type": "integer"
+    },
+    "conclusion": {
+      "type": "string"
+    }
+  },
+  "put /test-reports/{reportId}": {
+    "checked_by_id": {
+      "type": "integer"
+    },
+    "conclusion": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "options": [
+        "draft",
+        "completed",
+        "approved"
+      ]
+    }
+  },
+  "post /test-reports/{reportId}/results": {
+    "indicator_id": {
+      "type": "integer",
+      "required": true
+    },
+    "value_num": {
+      "type": "number"
+    },
+    "value_text": {
+      "type": "string"
+    },
+    "min_value": {
+      "type": "number"
+    },
+    "max_value": {
+      "type": "number"
+    },
+    "is_compliant": {
+      "type": "boolean"
+    }
+  },
+  "post /change-requests": {
+    "project_id": {
+      "type": "integer",
+      "required": true
+    },
+    "subject": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "string",
+      "required": true
+    },
+    "initiator_id": {
+      "type": "integer",
+      "required": true
+    }
+  },
+  "put /change-requests/{requestId}": {
+    "subject": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "options": [
+        "draft",
+        "submitted",
+        "approved",
+        "rejected",
+        "implemented"
+      ]
+    }
+  },
+  "post /change-requests/{requestId}/approvals": {
+    "object_type": {
+      "type": "string",
+      "required": true,
+      "options": [
+        "requirement",
+        "product_project",
+        "recipe",
+        "package_layout",
+        "change_request"
+      ]
+    },
+    "object_id": {
+      "type": "integer",
+      "required": true
+    },
+    "employee_id": {
+      "type": "integer",
+      "required": true
+    },
+    "approval_role": {
+      "type": "string",
+      "required": true
+    },
+    "comment": {
+      "type": "string"
+    }
+  },
+  "post /approvals": {
+    "object_type": {
+      "type": "string",
+      "required": true,
+      "options": [
+        "requirement",
+        "product_project",
+        "recipe",
+        "package_layout",
+        "change_request"
+      ]
+    },
+    "object_id": {
+      "type": "integer",
+      "required": true
+    },
+    "employee_id": {
+      "type": "integer",
+      "required": true
+    },
+    "approval_role": {
+      "type": "string",
+      "required": true
+    },
+    "comment": {
+      "type": "string"
+    }
+  },
+  "patch /approvals/{approvalId}": {
+    "decision": {
+      "type": "string",
+      "required": true,
+      "options": [
+        "approved",
+        "rejected"
+      ]
+    },
+    "comment": {
+      "type": "string"
+    }
+  },
+  "post /notifications": {
+    "recipient_id": {
+      "type": "integer",
+      "required": true
+    },
+    "subject": {
+      "type": "string",
+      "required": true
+    },
+    "message": {
+      "type": "string",
+      "required": true
+    },
+    "object_type": {
+      "type": "string"
+    },
+    "object_id": {
+      "type": "integer"
+    }
+  }
+}

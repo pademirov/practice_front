@@ -1,0 +1,28 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+
+  &__logo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-8);
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    font: var(--font-label);
+  }
+
+  strong { display: block; font: var(--font-card-title); }
+  p { color: var(--color-secondary); font: var(--font-caption); }
+
+  &--large strong { font: var(--font-section-title); }
+
+  &--large &__logo {
+    width: 44px;
+    height: 44px;
+    font: var(--font-card-title);
+  }
+}

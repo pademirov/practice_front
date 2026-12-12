@@ -1,0 +1,8 @@
+.ui-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-12);
+
+  &--spread { justify-content: space-between; }
+}

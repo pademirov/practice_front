@@ -1,0 +1,38 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+
+  .ui-button,
+  &__gap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0 var(--spacing-4);
+  }
+
+  .ui-button--outline {
+    border-color: var(--color-border);
+  }
+
+  .pagination__arrow {
+    color: var(--color-secondary);
+
+    &:disabled {
+      background: var(--color-background);
+      color: var(--color-secondary);
+    }
+  }
+
+  &__previous,
+  &__next {
+    width: 12px;
+    height: 12px;
+    mask: var(--icon-chevron-right) center / contain no-repeat;
+    background-color: currentColor;
+  }
+
+  &__previous { transform: rotate(180deg); }
+}

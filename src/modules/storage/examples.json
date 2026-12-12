@@ -1,0 +1,956 @@
+{
+  "examples": {
+    "/incoming-transfers": [
+      {
+        "batch_transfer": {
+          "id": 3412,
+          "act_no": "НП-318",
+          "batch_id": 2141,
+          "quantity": 5600,
+          "from_department_id": 721,
+          "to_department_id": 711,
+          "transferred_at": "2026-12-02T09:40:00+03:00",
+          "transferred_by_id": 5511,
+          "received_by_id": null,
+          "received_at": null
+        },
+        "batch": {
+          "id": 2141,
+          "batch_no": "К-26-0141",
+          "item_id": 11,
+          "quantity": 5600,
+          "created_at": "2026-12-01T18:00:00+03:00",
+          "expiry_date": null,
+          "department_id": 721,
+          "status": "transferred"
+        },
+        "item": {
+          "id": 11,
+          "code": "СР-001",
+          "name": "Косточки виноградные подготовленные (очищенные, высушенные)",
+          "item_type": "raw_material",
+          "unit": "кг",
+          "shelf_life_days": 365
+        },
+        "batch_links": [
+          {
+            "source_batch_id": 1907,
+            "result_batch_id": 2141
+          }
+        ]
+      }
+    ],
+    "/incoming-transfers/{transfer_id}": {
+      "batch_transfer": {
+        "id": 3412,
+        "act_no": "НП-318",
+        "batch_id": 2141,
+        "quantity": 5600,
+        "from_department_id": 721,
+        "to_department_id": 711,
+        "transferred_at": "2026-12-02T09:40:00+03:00",
+        "transferred_by_id": 5511,
+        "received_by_id": null,
+        "received_at": null
+      },
+      "batch": {
+        "id": 2141,
+        "batch_no": "К-26-0141",
+        "item_id": 11,
+        "quantity": 5600,
+        "created_at": "2026-12-01T18:00:00+03:00",
+        "expiry_date": null,
+        "department_id": 721,
+        "status": "transferred"
+      },
+      "item": {
+        "id": 11,
+        "code": "СР-001",
+        "name": "Косточки виноградные подготовленные (очищенные, высушенные)",
+        "item_type": "raw_material",
+        "unit": "кг",
+        "shelf_life_days": 365
+      },
+      "batch_links": [
+        {
+          "source_batch_id": 1907,
+          "result_batch_id": 2141
+        }
+      ]
+    },
+    "/batches/{batch_id}/test-reports": [
+      {
+        "test_report": {
+          "id": 3601,
+          "report_no": "ЛК-26-0533",
+          "sample_id": 3600,
+          "report_type": "Входной контроль косточек",
+          "tested_on": "2026-12-02",
+          "conclusion": "Соответствует",
+          "status": "approved"
+        },
+        "sample": {
+          "id": 3600,
+          "sample_no": "ПБ-26-0533",
+          "batch_id": 2141
+        }
+      }
+    ],
+    "/normative-docs": [
+      {
+        "id": 41,
+        "doc_type": "регламент",
+        "doc_number": "РГ-СК-01",
+        "title": "Регламент складского учёта сырья и готовой продукции",
+        "version": "2",
+        "status": "active"
+      },
+      {
+        "id": 42,
+        "doc_type": "технический регламент",
+        "doc_number": "ТР ТС 021/2011",
+        "title": "О безопасности пищевой продукции",
+        "version": null,
+        "status": "active"
+      },
+      {
+        "id": 43,
+        "doc_type": "технический регламент",
+        "doc_number": "ТР ТС 024/2011",
+        "title": "Технический регламент на масложировую продукцию",
+        "version": null,
+        "status": "active"
+      }
+    ],
+    "/me/access": {
+      "user_account": {
+        "id": 9501,
+        "login": "melnikova.on",
+        "employee_id": 5501,
+        "role_id": 31,
+        "is_active": true
+      },
+      "user_role": {
+        "id": 31,
+        "code": "warehouse_clerk",
+        "name": "Сотрудник склада",
+        "permissions": [
+          "receive_transfer",
+          "register_admission",
+          "register_receipt",
+          "register_placement",
+          "register_measurement",
+          "register_relocation",
+          "register_issue"
+        ]
+      }
+    },
+    "/items": [
+      {
+        "id": 11,
+        "code": "СР-001",
+        "name": "Косточки виноградные подготовленные (очищенные, высушенные)",
+        "item_type": "raw_material",
+        "unit": "кг",
+        "shelf_life_days": 365
+      },
+      {
+        "id": 12,
+        "code": "ГП-002",
+        "name": "Масло из виноградных косточек нерафинированное нефасованное (наливом)",
+        "item_type": "finished_product",
+        "unit": "кг",
+        "shelf_life_days": 181
+      }
+    ],
+    "/batches": [
+      {
+        "id": 2141,
+        "batch_no": "К-26-0141",
+        "item_id": 11,
+        "quantity": 5600,
+        "created_at": "2026-12-01T18:00:00+03:00",
+        "expiry_date": "2027-12-02",
+        "department_id": 711,
+        "status": "in_storage"
+      },
+      {
+        "id": 2142,
+        "batch_no": "К-26-0142",
+        "item_id": 11,
+        "quantity": 3600,
+        "created_at": "2026-12-01T18:00:00+03:00",
+        "expiry_date": "2027-12-02",
+        "department_id": 711,
+        "status": "in_storage"
+      },
+      {
+        "id": 2257,
+        "batch_no": "М-26-0057",
+        "item_id": 12,
+        "quantity": 2400,
+        "created_at": "2026-12-04T12:00:00+03:00",
+        "expiry_date": "2027-06-03",
+        "department_id": 712,
+        "status": "in_storage"
+      }
+    ],
+    "/batches/{batch_id}": {
+      "batch": {
+        "id": 2141,
+        "batch_no": "К-26-0141",
+        "item_id": 11,
+        "quantity": 5600,
+        "created_at": "2026-12-01T18:00:00+03:00",
+        "expiry_date": "2027-12-02",
+        "department_id": 711,
+        "status": "in_storage"
+      },
+      "item": {
+        "id": 11,
+        "code": "СР-001",
+        "name": "Косточки виноградные подготовленные (очищенные, высушенные)",
+        "item_type": "raw_material",
+        "unit": "кг",
+        "shelf_life_days": 365
+      },
+      "balances": [
+        {
+          "batch_id": 2141,
+          "location_id": 812,
+          "quantity": 5600
+        }
+      ],
+      "storage_checks": [
+        {
+          "id": 5001,
+          "batch_id": 2141,
+          "check_type": "admission",
+          "checked_at": "2026-12-02T10:10:00+03:00",
+          "checked_by_id": 5501,
+          "test_report_id": 3601,
+          "conditions_ok": null,
+          "expiry_ok": null,
+          "decision": "admitted",
+          "nonconformity_id": null,
+          "note": null
+        },
+        {
+          "id": 5101,
+          "batch_id": 2141,
+          "check_type": "storage_control",
+          "checked_at": "2026-12-05T16:30:00+03:00",
+          "checked_by_id": 5504,
+          "test_report_id": null,
+          "conditions_ok": false,
+          "expiry_ok": true,
+          "decision": "fit",
+          "nonconformity_id": 4519,
+          "note": "Партия пригодна; переместить в зону Б (Н-26-019)"
+        }
+      ],
+      "batch_release": null
+    },
+    "/storage-norms": [
+      {
+        "indicator_norm": {
+          "indicator_id": 61,
+          "control_point_id": 71,
+          "item_id": 11,
+          "min_value": 5,
+          "max_value": 25,
+          "basis_doc_id": 42
+        },
+        "indicator": {
+          "id": 61,
+          "code": "TEMP_AIR",
+          "name": "Температура воздуха",
+          "unit": "°C"
+        },
+        "control_point": {
+          "id": 71,
+          "code": "STORAGE",
+          "name": "Хранение"
+        }
+      },
+      {
+        "indicator_norm": {
+          "indicator_id": 62,
+          "control_point_id": 71,
+          "item_id": 11,
+          "min_value": null,
+          "max_value": 70,
+          "basis_doc_id": 42
+        },
+        "indicator": {
+          "id": 62,
+          "code": "RH_AIR",
+          "name": "Относительная влажность воздуха",
+          "unit": "%"
+        },
+        "control_point": {
+          "id": 71,
+          "code": "STORAGE",
+          "name": "Хранение"
+        }
+      }
+    ],
+    "/storage-locations": [
+      {
+        "id": 811,
+        "code": "СС-А-04",
+        "name": "Склад сырья, зона А, ячейка 04",
+        "location_type": "ячейка",
+        "department_id": 711,
+        "equipment_id": null,
+        "capacity": 8000,
+        "capacity_unit": "кг",
+        "status": "free"
+      },
+      {
+        "id": 812,
+        "code": "СС-Б-02",
+        "name": "Склад сырья, зона Б, ячейка 02",
+        "location_type": "ячейка",
+        "department_id": 711,
+        "equipment_id": null,
+        "capacity": 8000,
+        "capacity_unit": "кг",
+        "status": "occupied"
+      },
+      {
+        "id": 821,
+        "code": "СГП-Т-04",
+        "name": "Склад готовой продукции, термостатируемая зона, ёмкость 04",
+        "location_type": "ёмкость",
+        "department_id": 712,
+        "equipment_id": 341,
+        "capacity": 3000,
+        "capacity_unit": "кг",
+        "status": "occupied"
+      }
+    ],
+    "/storage-locations/{location_id}": {
+      "storage_location": {
+        "id": 812,
+        "code": "СС-Б-02",
+        "name": "Склад сырья, зона Б, ячейка 02",
+        "location_type": "ячейка",
+        "department_id": 711,
+        "equipment_id": null,
+        "capacity": 8000,
+        "capacity_unit": "кг",
+        "status": "occupied"
+      },
+      "balances": [
+        {
+          "batch_id": 2141,
+          "location_id": 812,
+          "quantity": 5600
+        }
+      ],
+      "batches": [
+        {
+          "id": 2141,
+          "batch_no": "К-26-0141",
+          "item_id": 11,
+          "quantity": 5600,
+          "created_at": "2026-12-01T18:00:00+03:00",
+          "expiry_date": "2027-12-02",
+          "department_id": 711,
+          "status": "in_storage"
+        }
+      ]
+    },
+    "/indicators": [
+      {
+        "id": 61,
+        "code": "TEMP_AIR",
+        "name": "Температура воздуха",
+        "unit": "°C"
+      },
+      {
+        "id": 62,
+        "code": "RH_AIR",
+        "name": "Относительная влажность воздуха",
+        "unit": "%"
+      }
+    ],
+    "/storage-locations/{location_id}/measurements": [
+      {
+        "id": 4028,
+        "indicator_id": 62,
+        "measured_at": "2026-12-05T16:00:00+03:00",
+        "value_num": 78,
+        "location_id": 811,
+        "measured_by_id": 5501,
+        "is_compliant": false,
+        "note": "Включён осушитель; сообщено технологу"
+      }
+    ],
+    "/batches/{batch_id}/storage-checks": [
+      {
+        "id": 5001,
+        "batch_id": 2141,
+        "check_type": "admission",
+        "checked_at": "2026-12-02T10:10:00+03:00",
+        "checked_by_id": 5501,
+        "test_report_id": 3601,
+        "conditions_ok": null,
+        "expiry_ok": null,
+        "decision": "admitted",
+        "nonconformity_id": null,
+        "note": null
+      },
+      {
+        "id": 5101,
+        "batch_id": 2141,
+        "check_type": "storage_control",
+        "checked_at": "2026-12-05T16:30:00+03:00",
+        "checked_by_id": 5504,
+        "test_report_id": null,
+        "conditions_ok": false,
+        "expiry_ok": true,
+        "decision": "fit",
+        "nonconformity_id": 4519,
+        "note": "Партия пригодна; переместить в зону Б (Н-26-019)"
+      }
+    ],
+    "/nonconformities": [
+      {
+        "id": 4519,
+        "nc_no": "Н-26-019",
+        "detected_at": "2026-12-05T16:00:00+03:00",
+        "detected_by_id": 5501,
+        "source": "storage",
+        "measurement_id": 4028,
+        "description": "Относительная влажность 78 % при норме не более 70 % (СС-А-04)",
+        "status": "signal"
+      }
+    ],
+    "/departments": [
+      {
+        "id": 711,
+        "code": "СС",
+        "name": "Склад сырья № 1"
+      },
+      {
+        "id": 712,
+        "code": "СГП",
+        "name": "Склад готовой продукции"
+      },
+      {
+        "id": 721,
+        "code": "УПК",
+        "name": "Участок подготовки косточек"
+      },
+      {
+        "id": 722,
+        "code": "УОМ",
+        "name": "Участок отжима масла"
+      },
+      {
+        "id": 731,
+        "code": "ОТГ",
+        "name": "Участок отгрузки (процесс 2.7)"
+      }
+    ],
+    "/batches/{batch_id}/release-decision": {
+      "id": 7057,
+      "batch_id": 2257,
+      "decision": "release",
+      "decided_at": "2026-12-04T15:00:00+03:00"
+    },
+    "/batches/{batch_id}/movement-readiness": {
+      "batch": {
+        "id": 2142,
+        "batch_no": "К-26-0142",
+        "item_id": 11,
+        "quantity": 3600,
+        "created_at": "2026-12-01T18:00:00+03:00",
+        "expiry_date": "2027-12-02",
+        "department_id": 711,
+        "status": "in_storage"
+      },
+      "last_storage_check": null,
+      "batch_release": null,
+      "balances": [
+        {
+          "batch_id": 2142,
+          "location_id": 813,
+          "quantity": 3600
+        }
+      ],
+      "allowed_operations": [
+        "relocation",
+        "issue"
+      ],
+      "reasons": []
+    },
+    "/stock-operations": [
+      {
+        "id": 6412,
+        "op_no": "ПП-0412",
+        "op_type": "receipt",
+        "op_at": "2026-12-02T10:20:00+03:00",
+        "batch_id": 2141,
+        "quantity": 5600,
+        "from_location_id": null,
+        "to_location_id": null,
+        "to_department_id": null,
+        "transfer_id": 3412,
+        "order_ref": null,
+        "employee_id": 5501
+      },
+      {
+        "id": 6413,
+        "op_no": "РЗМ-0412",
+        "op_type": "placement",
+        "op_at": "2026-12-02T10:40:00+03:00",
+        "batch_id": 2141,
+        "quantity": 5600,
+        "from_location_id": null,
+        "to_location_id": 811,
+        "to_department_id": null,
+        "transfer_id": null,
+        "order_ref": null,
+        "employee_id": 5501
+      },
+      {
+        "id": 6527,
+        "op_no": "ПРМ-0127",
+        "op_type": "relocation",
+        "op_at": "2026-12-05T17:40:00+03:00",
+        "batch_id": 2141,
+        "quantity": 5600,
+        "from_location_id": 811,
+        "to_location_id": 812,
+        "to_department_id": null,
+        "transfer_id": null,
+        "order_ref": "ЗД-0091",
+        "employee_id": 5501
+      },
+      {
+        "id": 6633,
+        "op_no": "ВП-0233",
+        "op_type": "issue",
+        "op_at": "2026-12-08T09:30:00+03:00",
+        "batch_id": 2142,
+        "quantity": 1200,
+        "from_location_id": 813,
+        "to_location_id": null,
+        "to_department_id": 722,
+        "transfer_id": null,
+        "order_ref": "ЗД-0092",
+        "employee_id": 5501
+      }
+    ],
+    "/stock-operations/{operation_id}": {
+      "stock_operation": {
+        "id": 6527,
+        "op_no": "ПРМ-0127",
+        "op_type": "relocation",
+        "op_at": "2026-12-05T17:40:00+03:00",
+        "batch_id": 2141,
+        "quantity": 5600,
+        "from_location_id": 811,
+        "to_location_id": 812,
+        "to_department_id": null,
+        "transfer_id": null,
+        "order_ref": "ЗД-0091",
+        "employee_id": 5501
+      },
+      "audit_log": [
+        {
+          "id": 99127,
+          "logged_at": "2026-12-05T17:40:05+03:00",
+          "user_id": 9501,
+          "object_type": "stock_operation",
+          "object_id": 6527,
+          "action": "create",
+          "changes": {
+            "op_type": "relocation",
+            "from_location_id": 811,
+            "to_location_id": 812,
+            "quantity": 5600
+          }
+        }
+      ]
+    },
+    "/reports/stock-balances": {
+      "as_of": "2026-12-11",
+      "rows": [
+        {
+          "batch": {
+            "id": 2141,
+            "batch_no": "К-26-0141",
+            "item_id": 11,
+            "quantity": 5600,
+            "created_at": "2026-12-01T18:00:00+03:00",
+            "expiry_date": "2027-12-02",
+            "department_id": 711,
+            "status": "in_storage"
+          },
+          "item": {
+            "id": 11,
+            "code": "СР-001",
+            "name": "Косточки виноградные подготовленные (очищенные, высушенные)",
+            "item_type": "raw_material",
+            "unit": "кг",
+            "shelf_life_days": 365
+          },
+          "storage_location": {
+            "id": 812,
+            "code": "СС-Б-02",
+            "name": "Склад сырья, зона Б, ячейка 02",
+            "location_type": "ячейка",
+            "department_id": 711,
+            "equipment_id": null,
+            "capacity": 8000,
+            "capacity_unit": "кг",
+            "status": "occupied"
+          },
+          "quantity": 5600,
+          "days_left": 356
+        },
+        {
+          "batch": {
+            "id": 2142,
+            "batch_no": "К-26-0142",
+            "item_id": 11,
+            "quantity": 3600,
+            "created_at": "2026-12-01T18:00:00+03:00",
+            "expiry_date": "2027-12-02",
+            "department_id": 711,
+            "status": "in_storage"
+          },
+          "item": {
+            "id": 11,
+            "code": "СР-001",
+            "name": "Косточки виноградные подготовленные (очищенные, высушенные)",
+            "item_type": "raw_material",
+            "unit": "кг",
+            "shelf_life_days": 365
+          },
+          "storage_location": {
+            "id": 813,
+            "code": "СС-Б-03",
+            "name": "Склад сырья, зона Б, ячейка 03",
+            "location_type": "ячейка",
+            "department_id": 711,
+            "equipment_id": null,
+            "capacity": 8000,
+            "capacity_unit": "кг",
+            "status": "occupied"
+          },
+          "quantity": 2400,
+          "days_left": 356
+        }
+      ]
+    },
+    "/reports/batch-movements": {
+      "date_from": "2026-12-01",
+      "date_to": "2026-12-11",
+      "batches": [
+        {
+          "batch": {
+            "id": 2141,
+            "batch_no": "К-26-0141",
+            "item_id": 11,
+            "quantity": 5600,
+            "created_at": "2026-12-01T18:00:00+03:00",
+            "expiry_date": "2027-12-02",
+            "department_id": 711,
+            "status": "in_storage"
+          },
+          "opening_balance": 0,
+          "operations": [
+            {
+              "id": 6412,
+              "op_no": "ПП-0412",
+              "op_type": "receipt",
+              "op_at": "2026-12-02T10:20:00+03:00",
+              "batch_id": 2141,
+              "quantity": 5600,
+              "from_location_id": null,
+              "to_location_id": null,
+              "to_department_id": null,
+              "transfer_id": 3412,
+              "order_ref": null,
+              "employee_id": 5501
+            },
+            {
+              "id": 6413,
+              "op_no": "РЗМ-0412",
+              "op_type": "placement",
+              "op_at": "2026-12-02T10:40:00+03:00",
+              "batch_id": 2141,
+              "quantity": 5600,
+              "from_location_id": null,
+              "to_location_id": 811,
+              "to_department_id": null,
+              "transfer_id": null,
+              "order_ref": null,
+              "employee_id": 5501
+            },
+            {
+              "id": 6527,
+              "op_no": "ПРМ-0127",
+              "op_type": "relocation",
+              "op_at": "2026-12-05T17:40:00+03:00",
+              "batch_id": 2141,
+              "quantity": 5600,
+              "from_location_id": 811,
+              "to_location_id": 812,
+              "to_department_id": null,
+              "transfer_id": null,
+              "order_ref": "ЗД-0091",
+              "employee_id": 5501
+            }
+          ],
+          "closing_balance": 5600
+        }
+      ]
+    },
+    "/reports/storage-summary": {
+      "date_from": "2026-12-01",
+      "date_to": "2026-12-11",
+      "operations": [
+        {
+          "op_type": "receipt",
+          "count": 4,
+          "quantity": 12500
+        },
+        {
+          "op_type": "issue",
+          "count": 2,
+          "quantity": 5200
+        }
+      ],
+      "checks": [
+        {
+          "decision": "admitted",
+          "count": 4
+        },
+        {
+          "decision": "fit",
+          "count": 2
+        }
+      ],
+      "measurements_total": 38,
+      "measurements_non_compliant": 2
+    },
+    "/reports/storage-violations": {
+      "date_from": "2026-12-01",
+      "date_to": "2026-12-11",
+      "entries": [
+        {
+          "nonconformity": {
+            "id": 4519,
+            "nc_no": "Н-26-019",
+            "detected_at": "2026-12-05T16:00:00+03:00",
+            "detected_by_id": 5501,
+            "source": "storage",
+            "measurement_id": 4028,
+            "description": "Относительная влажность 78 % при норме не более 70 % (СС-А-04)",
+            "status": "signal"
+          },
+          "measurement": {
+            "id": 4028,
+            "indicator_id": 62,
+            "measured_at": "2026-12-05T16:00:00+03:00",
+            "value_num": 78,
+            "location_id": 811,
+            "measured_by_id": 5501,
+            "is_compliant": false,
+            "note": "Включён осушитель; сообщено технологу"
+          },
+          "storage_location": {
+            "id": 811,
+            "code": "СС-А-04",
+            "name": "Склад сырья, зона А, ячейка 04",
+            "location_type": "ячейка",
+            "department_id": 711,
+            "equipment_id": null,
+            "capacity": 8000,
+            "capacity_unit": "кг",
+            "status": "free"
+          },
+          "batches": [
+            {
+              "id": 2141,
+              "batch_no": "К-26-0141",
+              "item_id": 11,
+              "quantity": 5600,
+              "created_at": "2026-12-01T18:00:00+03:00",
+              "expiry_date": "2027-12-02",
+              "department_id": 711,
+              "status": "in_storage"
+            },
+            {
+              "id": 2142,
+              "batch_no": "К-26-0142",
+              "item_id": 11,
+              "quantity": 3600,
+              "created_at": "2026-12-01T18:00:00+03:00",
+              "expiry_date": "2027-12-02",
+              "department_id": 711,
+              "status": "in_storage"
+            }
+          ],
+          "storage_check": {
+            "id": 5101,
+            "batch_id": 2141,
+            "check_type": "storage_control",
+            "checked_at": "2026-12-05T16:30:00+03:00",
+            "checked_by_id": 5504,
+            "test_report_id": null,
+            "conditions_ok": false,
+            "expiry_ok": true,
+            "decision": "fit",
+            "nonconformity_id": 4519,
+            "note": "Партия пригодна; переместить в зону Б (Н-26-019)"
+          }
+        }
+      ]
+    }
+  },
+  "forms": {
+    "receive": {
+      "id": 3412,
+      "path": "/incoming-transfers/3412/receive",
+      "role": "Сотрудник склада",
+      "fields": {
+        "received_at": "2026-12-02T10:00:00+03:00"
+      },
+      "required": [
+        "received_at"
+      ]
+    },
+    "admission-checks": {
+      "id": 2141,
+      "path": "/batches/2141/admission-checks",
+      "role": "Сотрудник склада",
+      "fields": {
+        "test_report_id": 3601,
+        "checked_at": "2026-12-02T10:10:00+03:00",
+        "decision": "admitted",
+        "note": null
+      },
+      "required": [
+        "test_report_id",
+        "checked_at",
+        "decision"
+      ],
+      "decisions": [
+        "admitted",
+        "rejected"
+      ]
+    },
+    "receipt": {
+      "id": 2141,
+      "path": "/batches/2141/receipt",
+      "role": "Сотрудник склада",
+      "fields": {
+        "transfer_id": 3412,
+        "quantity": 5600,
+        "op_at": "2026-12-02T10:20:00+03:00"
+      },
+      "required": [
+        "transfer_id",
+        "quantity",
+        "op_at"
+      ]
+    },
+    "placements": {
+      "id": 2141,
+      "path": "/batches/2141/placements",
+      "role": "Сотрудник склада",
+      "fields": {
+        "to_location_id": 811,
+        "quantity": 5600,
+        "op_at": "2026-12-02T10:40:00+03:00"
+      },
+      "required": [
+        "to_location_id",
+        "quantity",
+        "op_at"
+      ]
+    },
+    "measurements": {
+      "id": 811,
+      "path": "/storage-locations/811/measurements",
+      "role": "Сотрудник склада",
+      "fields": {
+        "indicator_id": 62,
+        "control_point_id": 71,
+        "measured_at": "2026-12-05T16:00:00+03:00",
+        "value_num": 78,
+        "note": "Включён осушитель; сообщено технологу"
+      },
+      "required": [
+        "indicator_id",
+        "control_point_id",
+        "measured_at",
+        "value_num"
+      ]
+    },
+    "storage-checks": {
+      "id": 2141,
+      "path": "/batches/2141/storage-checks",
+      "role": "Технолог",
+      "fields": {
+        "checked_at": "2026-12-05T16:30:00+03:00",
+        "decision": "fit",
+        "note": "Партия пригодна; переместить в зону Б (Н-26-019)"
+      },
+      "required": [
+        "checked_at",
+        "decision"
+      ],
+      "decisions": [
+        "fit",
+        "hold",
+        "unfit"
+      ]
+    },
+    "relocations": {
+      "id": 2141,
+      "path": "/batches/2141/relocations",
+      "role": "Сотрудник склада",
+      "fields": {
+        "order_ref": "ЗД-0091",
+        "from_location_id": 811,
+        "to_location_id": 812,
+        "quantity": 5600,
+        "op_at": "2026-12-05T17:40:00+03:00"
+      },
+      "required": [
+        "order_ref",
+        "from_location_id",
+        "to_location_id",
+        "quantity",
+        "op_at"
+      ]
+    },
+    "issues": {
+      "id": 2142,
+      "path": "/batches/2142/issues",
+      "role": "Сотрудник склада",
+      "fields": {
+        "order_ref": "ЗД-0092",
+        "from_location_id": 813,
+        "to_department_id": 722,
+        "quantity": 1200,
+        "op_at": "2026-12-08T09:30:00+03:00"
+      },
+      "required": [
+        "order_ref",
+        "from_location_id",
+        "to_department_id",
+        "quantity",
+        "op_at"
+      ]
+    }
+  }
+}

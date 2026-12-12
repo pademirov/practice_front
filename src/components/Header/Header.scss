@@ -1,0 +1,46 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 var(--spacing-24);
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.breadcrumbs {
+  min-width: 0;
+  font: var(--font-body);
+
+  ol, li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  li + li::before {
+    content: '';
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin: 0 var(--spacing-12);
+    mask: var(--icon-chevron-right) center / contain no-repeat;
+    background-color: var(--color-secondary);
+  }
+
+  button, span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  button {
+    color: var(--color-secondary);
+    &:hover { color: var(--color-primary); }
+    &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  }
+
+  span {
+    color: var(--color-foreground);
+    font: var(--font-label);
+  }
+}

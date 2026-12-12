@@ -1,0 +1,79 @@
+@use './reset';
+@use './fonts';
+@use './variables';
+
+// Общие маски иконок
+:root {
+  --icon-chevron-right: url('../assets/icons/chevron-right.svg');
+}
+
+// Размеры приложения и прокрутка
+html,
+body,
+#root {
+  height: 100%;
+  max-height: 100vh;
+  max-width: 100vw;
+}
+
+#root {
+  overflow: hidden;
+}
+
+// Базовые стили
+body {
+  font: var(--font-body);
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+// AppLayout
+.app-layout {
+  display: grid;
+  height: 100%;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.app-layout__sidebar {
+  grid-row: 1 / -1;
+  overflow: auto;
+}
+
+.app-layout__content {
+  overflow: auto;
+}
+
+.app-layout__page {
+  padding: var(--spacing-24);
+
+  h1 { font: var(--font-page-title); }
+}
+
+// AuthLayout
+.auth-layout {
+  padding: var(--spacing-16);
+  background: var(--color-surface);
+  display: flex;
+  height: 100%;
+  overflow: auto;
+}
+
+.auth-layout__block {
+  width: min(100%, 400px);
+  margin: auto;
+  min-width: 0;
+}

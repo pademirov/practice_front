@@ -1,0 +1,8 @@
+.ui-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-20);
+  max-width: 1440px;
+
+  [role='alert'] { color: var(--color-error); }
+}

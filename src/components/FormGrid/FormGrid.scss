@@ -1,0 +1,13 @@
+.ui-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--field-width, 280px)), 1fr));
+  gap: var(--spacing-16);
+
+  &--compact { --field-width: 260px; }
+}
+
+.ui-form-field {
+  min-width: 0;
+  label { display: block; font: var(--font-label); margin-bottom: var(--spacing-8); }
+  .ui-input, .ui-textarea, .ui-select { width: 100%; }
+}

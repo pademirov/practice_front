@@ -1,0 +1,38 @@
+.ui-tabs {
+  min-width: 0;
+
+  &__list {
+    display: flex;
+    gap: var(--spacing-24);
+    overflow-x: auto;
+    box-shadow: inset 0 -1px var(--color-border);
+  }
+
+  [role='tab'] {
+    flex: none;
+    padding: var(--spacing-12) 0;
+    font: var(--font-label);
+    color: var(--color-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover { color: var(--color-hover); }
+
+    &[aria-selected='true'] {
+      color: var(--color-primary);
+      box-shadow: inset 0 -2px var(--color-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: -2px;
+    }
+  }
+
+  > [role='tabpanel']:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-16);
+    margin-top: var(--spacing-20);
+  }
+}

@@ -1,70 +1,137 @@
-# Getting Started with Create React App
+# Practice Front
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Приложение на React, JavaScript и SCSS. Здесь мы фиксируем, как устроен проект, зачем нужны общие настройки и куда вносить изменения.
 
-## Available Scripts
+## Первый запуск
 
-In the project directory, you can run:
+Выполните команды из папки `practice-front`. Если у вас уже есть `.env`, пропустите копирование.
 
-### `npm start`
+```sh
+npm ci
+cp .env.example .env
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Приложение откроется на [localhost:3000](http://localhost:3000). Команда `npm run build` собирает приложение в папку `build/`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Модули приложения
 
-### `npm test`
+В [src/modules](src/modules/README.md) каждый раздел хранит свои страницы, компоненты и стили. Название, иконку и пункты меню задаёт локальный `index.js`. [Общий список](src/modules/index.js) определяет порядок модулей в сайдбаре.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Модуль | Исходники | Открыть локально |
+| --- | --- | --- |
+| Производство | [production](src/modules/production) | [Обзор](http://localhost:3000/#/production) |
+| Оборудование | [equipment](src/modules/equipment) | [Обзор](http://localhost:3000/#/equipment) |
+| Контроль качества | [quality](src/modules/quality) | [Обзор](http://localhost:3000/#/quality) |
+| Продуктовые инновации | [innovation](src/modules/innovation) | [Обзор](http://localhost:3000/#/innovation) |
+| Склад и логистика | [storage](src/modules/storage) | [Обзор](http://localhost:3000/#/storage) · [Партии](http://localhost:3000/#/storage/batches) |
 
-### `npm run build`
+## Контракты и API
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Контракты П1–П5 лежат в `src/modules/`. [Интерфейсы П4](src/modules/innovation/README.md) используют схемы из [П4.json](src/modules/П4.json) и локальные учебные записи. [Интерфейсы хранения](src/modules/storage/README.md) используют примеры из [П5.json](src/modules/П5.json). Для общего кода запросов подготовлена папка [src/api](src/api/README.md).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Вход в систему
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Временный вход на [/auth](http://localhost:3000/auth) — `admin` / `demo123`. После входа открывается запрошенный раздел, включая /test. Чтобы выйти, нажмите на профиль «Иван Иванов» внизу боковой панели и выберите «Выйти».
 
-### `npm run eject`
+Без «Запомнить меня» отметка хранится в sessionStorage, с галочкой — в localStorage. Пароль из формы в хранилища не записывается. Проверка выполняется в браузере, тестовые данные видны в коде. Перед использованием реальных данных замените [временную проверку](src/api/auth.js) авторизацией через Django и проверяйте права на сервере.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Страница проверки компонентов
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+После запуска откройте [/test](http://localhost:3000/test). Здесь можно менять подпись кнопки, проверять состояния мышью и клавиатурой, сравнивать цвета, шрифты и иконки. Новые примеры добавляем в [TestPage.js](src/pages/TestPage/TestPage.js) отдельными секциями с реальными компонентами. Страница доступна и в production-сборке.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Общие компоненты
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+В [каталоге UI Kit](src/components/README.md) собраны ссылки на компоненты в Figma, количество вариантов и предложения по оформлению состояний. Общие компоненты для всех пяти модулей храним в `src/components/`.
 
-## Learn More
+## Каркасы экранов
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+В [App.js](src/App.js) к AppLayout подключены [Sidebar](src/components/Sidebar/Sidebar.js) и [Header](src/components/Header/Header.js). Общий хук [useNavigation](src/layouts/useNavigation.js) синхронизирует выделение пункта меню и хлебные крошки. Путь к экрану модуля хранится в URL после `#`. Работают прямые ссылки и переходы по истории браузера.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- [AppLayout](src/layouts/AppLayout.js) принимает боковую панель через `sidebar`, шапку через `header` и экран одного из пяти модулей через `children`. Панель занимает всю высоту слева. Шапка располагается над контентом справа. Размеры панели и шапки определяет их содержимое.
+- [AuthLayout](src/layouts/AuthLayout.js) размещает `children` одним блоком по центру без боковой панели и шапки. Подходит для авторизации.
 
-### Code Splitting
+Стили всех каркасов храним в [global.scss](src/styles/global.scss). Каждый блок начинаем с комментария с именем каркаса. Для классов используем префиксы `app-layout` и `auth-layout`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+В `global.scss` ограничиваем оболочку размерами окна (100vw × 100vh). У дашборда отдельно прокручиваются панель и контент. На центрированном экране доступна прокрутка, если блок выше окна. Оба каркаса уже содержат `main`.
 
-### Analyzing the Bundle Size
+## Глобальные стили
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+[**src/index.js**](src/index.js) один раз импортирует [global.scss](src/styles/global.scss) перед компонентом `App`. Так каждый экран получает одинаковые базовые стили. Повторять импорт в компонентах не нужно.
 
-### Making a Progressive Web App
+В начале `global.scss` подключаем три файла через Sass.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```scss
+@use './reset';
+@use './fonts';
+@use './variables';
+```
 
-### Advanced Configuration
+Сначала убираем часть браузерных стилей, затем регистрируем шрифт и объявляем общие переменные. Ниже в том же файле задаём общие правила приложения.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Куда добавлять стили
 
-### Deployment
+| Задача | Файл |
+| --- | --- |
+| Сбросить стандартные отступы или оформление HTML-элементов во всём приложении | [reset.scss](src/styles/reset.scss) |
+| Зарегистрировать шрифт через `@font-face` | [fonts.scss](src/styles/fonts.scss) |
+| Обновить палитру, отступы, радиусы или типографику | [variables.scss](src/styles/variables.scss) |
+| Изменить общие правила приложения | [global.scss](src/styles/global.scss) |
+| Оформить отдельный компонент | SCSS-файл рядом с компонентом. Используйте уникальный префикс класса |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Обычный импорт SCSS сохраняет глобальную область видимости селекторов. Например, правило `button` в `App.scss` затронет все кнопки приложения. Для оформления одной кнопки задайте ей класс.
 
-### `npm run build` fails to minify
+### Общие переменные оболочки и пяти модулей
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+В [variables.scss](src/styles/variables.scss) храним значения из [дизайн-системы в Figma](https://www.figma.com/design/StFfY6smV6qTwmzmbQD6Qz/?node-id=0-1). Это снимок значений. После изменения дизайна обновляем файл вручную.
+
+Переменные объявлены на `:root` и доступны через `var()` во всех модулях. Дополнительный импорт не нужен. Используйте общие значения по назначению. Стили отдельного модуля задавайте внутри его компонентов, чтобы изменения не затрагивали соседние модули.
+
+| В Figma | В CSS | Пример |
+| --- | --- | --- |
+| Color · Light | 18 цветов | `color: var(--color-primary);` |
+| Dimensions · Spacing | 10 отступов в пикселях | `padding: var(--spacing-16);` |
+| Dimensions · Radius | 4 радиуса в пикселях | `border-radius: var(--radius-8);` |
+| Текстовые стили | Page title, Section title, Card title, Label, Body, Caption | `font: var(--font-card-title);` |
+
+Для текстовых стилей используйте свойство `font`. В каждом значении уже указаны насыщенность, размер, высота строки и семейство. Для `body` по умолчанию выбраны `--font-body`, `--color-foreground` и `--color-background`.
+
+### Что сбрасывает reset.scss
+
+- Для всех элементов, а также `::before` и `::after`, задано `box-sizing: border-box`. В заданные ширину и высоту входят внутренние отступы и рамки.
+- У `body`, заголовков, абзацев, списков и кнопок убраны внешние отступы.
+- Заголовки `h1`–`h6` наследуют шрифт родителя. Размер и насыщенность заголовка задаём в стилях компонента.
+- Ссылки наследуют цвет текста и по умолчанию не подчёркнуты. Внутри текста выделяйте их визуально, например подчёркиванием.
+- У `ul` и `ol` убраны маркеры, нумерация и внутренние отступы. Если порядок шагов важен, верните `list-style: decimal` и отступ для номеров.
+- У кнопок убраны фон, рамка и внутренние отступы. Они наследуют цвет и шрифт. У активных кнопок при наведении появляется курсор-указатель.
+
+Браузерную рамку фокуса сохраняем, чтобы при навигации с клавиатуры было видно выбранный элемент.
+
+### Как работает шрифт
+
+В [fonts.scss](src/styles/fonts.scss) зарегистрирован [Inter Variable](src/assets/fonts/InterVariable.woff2). Один файл поддерживает прямое начертание с насыщенностью от 100 до 900. Благодаря `font-display: swap` текст можно читать системным шрифтом, пока загружается Inter.
+
+Семейство задаёт `--font-family`. Поля ввода, списки выбора и кнопки наследуют шрифт. Для `code` используется моноширинный шрифт.
+
+```scss
+.card {
+  padding: var(--spacing-16);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-8);
+  background-color: var(--color-surface);
+}
+
+.card-title {
+  font: var(--font-card-title);
+}
+```
+
+## Переменные окружения
+
+В [`.env.example`](.env.example) храним пример настроек для команды. Локальный файл `.env` исключён из Git. После его изменения перезапустите сервер разработки.
+
+Переменная `REACT_APP_TITLE` задаёт название вкладки. Если значение пустое или отсутствует, сохраняется заголовок из [public/index.html](public/index.html).
+
+`REACT_APP_API_URL` задаёт базовый адрес API вместе с версией. Для разработки в `.env.example` указан `http://localhost:8080/api/v1`. При смене адреса перезапустите `npm start` или пересоберите приложение. Перегенерировать примеры П5 не нужно. Формы пока только показывают адрес запроса.
+
+Переменные с префиксом `REACT_APP_` попадают в клиентскую сборку. Не храните в них пароли и секретные ключи.

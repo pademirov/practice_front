@@ -1,0 +1,47 @@
+.ui-input, .ui-textarea {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  width: 240px;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: top;
+
+  &__field {
+    width: 100%;
+    border: 1px solid var(--color-input);
+    border-radius: var(--radius-6);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font: var(--font-body);
+
+    &::placeholder {
+      color: var(--color-secondary);
+      opacity: 1;
+    }
+
+    &:focus {
+      outline: 2px solid var(--color-primary);
+      outline-offset: -2px;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--color-error);
+      outline-color: var(--color-error);
+    }
+
+    &:disabled {
+      background: var(--color-muted);
+      color: var(--color-disabled);
+      opacity: 1;
+
+      &::placeholder { color: inherit; }
+    }
+  }
+
+  &__error {
+    font: var(--font-caption);
+    color: var(--color-error);
+    overflow-wrap: anywhere;
+  }
+}

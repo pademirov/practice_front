@@ -1,0 +1,15 @@
+.status-badge {
+  display: inline-block;
+  max-width: 100%;
+  padding: var(--spacing-4) var(--spacing-12);
+  border-radius: var(--radius-6);
+  background: var(--color-muted);
+  color: var(--color-text-muted);
+  font: var(--font-caption);
+  overflow-wrap: anywhere;
+
+  &--success { color: var(--color-success); }
+  &--warning { color: var(--color-warning); }
+  &--error { color: var(--color-error); }
+  &--info { color: var(--color-info); }
+}
