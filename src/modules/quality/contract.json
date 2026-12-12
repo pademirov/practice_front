@@ -1,0 +1,126 @@
+{
+  "enums": {
+    "batch.status": [
+      "в переработке",
+      "на контроле",
+      "на удержании",
+      "разрешена к выпуску",
+      "на хранении",
+      "выдана со склада",
+      "срок хранения истёк",
+      "передана",
+      "израсходована"
+    ],
+    "batch_release.decision": [
+      "разрешить выпуск",
+      "удержать",
+      "снять удержание"
+    ],
+    "nonconformity.status": [
+      "сигнал",
+      "рассматривается",
+      "решение утверждено",
+      "исполнено",
+      "закрыто"
+    ],
+    "nc_decision.decision_type": [
+      "доработка",
+      "переработка",
+      "понижение сорта",
+      "утилизация",
+      "изъятие"
+    ],
+    "sanitation.ready_status": [
+      "допущено",
+      "запрещено"
+    ],
+    "incident.category": [
+      "микротравма",
+      "лёгкий",
+      "тяжёлый",
+      "групповой",
+      "со смертельным исходом"
+    ]
+  },
+  "limit": 50,
+  "endpoints": [
+    "GET /control-points",
+    "GET /indicator-norms",
+    "POST /samples",
+    "GET /samples/{id}",
+    "POST /measurements",
+    "POST /test-reports",
+    "POST /test-reports/{id}/results",
+    "POST /nonconformities",
+    "GET /batches/{id}/release-check",
+    "GET /nonconformities?batch_id={id}&status=открыто",
+    "POST /batch-releases",
+    "POST /nonconformities/{id}/batches",
+    "GET /nonconformities/{id}/traceability",
+    "POST /nc-decisions",
+    "POST /nc-decisions/{id}/approve",
+    "PATCH /nc-decisions/{id}",
+    "POST /corrective-actions",
+    "GET /sanitation-plans",
+    "POST /sanitations",
+    "PATCH /sanitations/{id}/check",
+    "POST /downtimes",
+    "GET /employees/{id}/briefings",
+    "POST /ohs-briefings",
+    "POST /work-admissions",
+    "GET /normative-docs?doc_type=программа инструктажа",
+    "POST /incidents",
+    "POST /incidents/{id}/notices",
+    "PATCH /incidents/{id}",
+    "GET /v1/jobs/{job_id}",
+    "GET /v1/events"
+  ],
+  "sample": {
+    "sample_no": "S-2026-0042",
+    "batch_id": 55,
+    "control_point_id": 3,
+    "sampled_at": "2026-12-12T09:00:00+03:00",
+    "sampled_by_id": 42,
+    "amount": "500 мл"
+  },
+  "check": {
+    "batch": {
+      "id": 55,
+      "batch_no": "B-2026-0001",
+      "status": "на контроле"
+    },
+    "samples": [
+      {
+        "id": 123,
+        "sample_no": "S-2026-0042"
+      }
+    ],
+    "test_reports": [
+      {
+        "id": 77,
+        "report_no": "TR-2026-0101",
+        "conclusion": "соответствует",
+        "status": "подписан"
+      }
+    ],
+    "open_nonconformities": [],
+    "can_release": true,
+    "blocking_reasons": []
+  },
+  "admission": {
+    "employee_id": 42,
+    "work_type": "работы на высоте",
+    "briefing_ok": true,
+    "training_ok": true,
+    "exam_ok": true,
+    "internship_ok": true,
+    "admitted": true,
+    "decided_by_id": 7,
+    "decided_on": "2026-12-12"
+  },
+  "sanitation": {
+    "checked_by_id": 15,
+    "check_result": "удовлетворительно",
+    "ready_status": "допущено"
+  }
+}

@@ -1,0 +1,13 @@
+.quality {
+  &__details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: var(--spacing-20);
+    margin: 0;
+
+    dt { color: var(--color-secondary); font: var(--font-caption); }
+    dd { margin: var(--spacing-4) 0 0; white-space: pre-wrap; }
+  }
+
+  .ui-form-grid .ui-checkbox { align-self: center; }
+}
