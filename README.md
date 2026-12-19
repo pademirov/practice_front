@@ -28,7 +28,7 @@ npm start
 
 ## Контракты и API
 
-Контракты П1–П5 лежат в `src/modules/`. [Интерфейсы П3](src/modules/quality/README.md) используют правила и примеры из [П3.json](src/modules/П3.json). [Интерфейсы П4](src/modules/innovation/README.md) используют схемы из [П4.json](src/modules/П4.json) и локальные учебные записи. [Интерфейсы хранения](src/modules/storage/README.md) используют примеры из [П5.json](src/modules/П5.json). Для общего кода запросов подготовлена папка [src/api](src/api/README.md).
+Контракты П1–П5 лежат в `src/modules/`. [Производство](src/modules/production/README.md) использует примеры из [П1.json](src/modules/П1.json). [Интерфейсы ТОиР](src/modules/equipment/README.md) строят формы по схемам [П2.json](src/modules/П2.json). [Интерфейсы П3](src/modules/quality/README.md) используют правила и примеры из [П3.json](src/modules/П3.json). [Интерфейсы П4](src/modules/innovation/README.md) используют схемы из [П4.json](src/modules/П4.json) и локальные учебные записи. [Интерфейсы хранения](src/modules/storage/README.md) используют примеры из [П5.json](src/modules/П5.json). Для общего кода запросов подготовлена папка [src/api](src/api/README.md).
 
 ## Вход в систему
 
